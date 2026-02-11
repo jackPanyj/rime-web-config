@@ -191,6 +191,14 @@ export default function DashboardPage() {
             >
               <Link href="/appearance">调整外观主题</Link>
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="neon-border border-cyan-500/50 hover:bg-cyan-950/30 hover:text-cyan-300 font-mono"
+            >
+              <Link href="/phrases">管理自定义短语</Link>
+            </Button>
           </div>
         </CardContent>
       </Card>

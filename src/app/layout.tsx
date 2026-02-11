@@ -3,6 +3,7 @@ import { Orbitron, Exo_2, Fira_Code } from 'next/font/google';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Sidebar } from '@/components/layout/sidebar';
+import { getRimeConfigDir } from '@/lib/rime/paths';
 import './globals.css';
 
 const orbitron = Orbitron({
@@ -40,8 +41,8 @@ export default function RootLayout({
       >
         <TooltipProvider>
           <div className="flex h-screen scanlines">
-            <Sidebar />
-            <main className="flex-1 overflow-auto cyber-grid-bg">{children}</main>
+            <Sidebar configDir={getRimeConfigDir()} />
+            <main className="flex-1 min-w-0 overflow-auto cyber-grid-bg">{children}</main>
           </div>
           <Toaster />
         </TooltipProvider>

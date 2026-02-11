@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Settings, Keyboard, Palette } from 'lucide-react';
+import { Home, Settings, Keyboard, Palette, MessageSquareText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 
@@ -11,13 +11,15 @@ const navItems = [
   { href: '/global', label: '全局配置', icon: Settings, configName: 'default' },
   { href: '/schema', label: '输入方案', icon: Keyboard, configName: 'schema' },
   { href: '/appearance', label: '外观主题', icon: Palette, configName: 'squirrel' },
+  { href: '/phrases', label: '自定义短语', icon: MessageSquareText },
 ];
 
 interface SidebarProps {
+  configDir?: string;
   dirtyConfigs?: Set<string>;
 }
 
-export function Sidebar({ dirtyConfigs }: SidebarProps) {
+export function Sidebar({ configDir, dirtyConfigs }: SidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -52,7 +54,7 @@ export function Sidebar({ dirtyConfigs }: SidebarProps) {
                 'relative flex items-center gap-3 rounded px-3 py-2 text-sm font-mono transition-all',
                 isActive
                   ? 'neon-text-cyan neon-glow-cyan bg-cyan-500/10 font-medium border border-cyan-500/50'
-                  : 'text-muted-foreground hover:bg-cyan-500/5 hover:text-cyan-400 hover:border hover:border-cyan-500/30'
+                  : 'text-muted-foreground border border-transparent hover:bg-cyan-500/5 hover:text-cyan-400 hover:border-cyan-500/30'
               )}
             >
               {/* Active indicator line */}
@@ -84,7 +86,7 @@ export function Sidebar({ dirtyConfigs }: SidebarProps) {
         <div className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-cyan-500/60"></div>
 
         <p className="font-mono text-xs neon-text-green">
-          数据存储于 ~/Library/Rime/
+          数据存储于 {configDir ?? '~/Library/Rime/'}
         </p>
       </div>
     </aside>
